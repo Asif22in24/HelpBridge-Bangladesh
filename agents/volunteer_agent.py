@@ -126,7 +126,8 @@ def query_volunteers(request_data: dict, use_llm: bool = False, agent_runner=Non
                 "category": category,
                 "district": district
             })
-            response = agent_runner.run(agent=agent_instance, input=prompt)
+            from agents.utils import run_agent_with_adk
+            response = run_agent_with_adk(agent_instance, prompt)
             # Parse response
             clean_res = response.strip()
             if clean_res.startswith("```json"):

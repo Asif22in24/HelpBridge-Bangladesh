@@ -141,7 +141,8 @@ def parse_request(text: str, use_llm: bool = False, agent_runner=None, agent_ins
     # Step 2: Parsing
     if use_llm and agent_runner and agent_instance:
         try:
-            response = agent_runner.run(agent=agent_instance, input=text)
+            from agents.utils import run_agent_with_adk
+            response = run_agent_with_adk(agent_instance, text)
             # Clean response text in case markdown block is returned
             clean_res = response.strip()
             if clean_res.startswith("```json"):

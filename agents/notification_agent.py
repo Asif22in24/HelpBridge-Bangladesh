@@ -157,7 +157,8 @@ def process_notifications(request_data: dict, matches: list, use_llm: bool = Fal
                 "request": request_data,
                 "matches": matches
             })
-            response = agent_runner.run(agent=agent_instance, input=prompt)
+            from agents.utils import run_agent_with_adk
+            response = run_agent_with_adk(agent_instance, prompt)
             # Parse response
             clean_res = response.strip()
             if clean_res.startswith("```json"):

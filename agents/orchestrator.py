@@ -16,16 +16,10 @@ from agents.notification_agent import process_notifications, NOTIFICATION_AGENT_
 # Try importing ADK
 HAS_ADK = False
 try:
-    from google.adk.agents.llm_agent import Agent
-    from google.adk.runners.in_memory_runner import InMemoryRunner
+    from google.adk import Agent, Runner
     HAS_ADK = True
 except ImportError:
-    # Try importing from alternate ADK locations if namespaces vary
-    try:
-        from google.adk import Agent, InMemoryRunner
-        HAS_ADK = True
-    except ImportError:
-        pass
+    pass
 
 def get_sdk_status() -> dict:
     """
@@ -67,7 +61,7 @@ def run_multi_agent_pipeline(user_prompt: str, use_llm: bool = False, api_key: s
     if actual_llm_mode:
         try:
             # Dynamically instantiate Google ADK Agents
-            runner = InMemoryRunner()
+            runner = "ADK_V2"
             
             # 1. Request Agent: Parses raw prompt into JSON parameters
             request_agent_inst = Agent(
