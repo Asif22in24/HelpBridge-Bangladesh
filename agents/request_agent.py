@@ -61,7 +61,8 @@ def fallback_parse_request(text: str) -> dict:
         parsed["category"] = "Volunteer"
         
     # 3. Extract Blood Group (e.g. O+, A-, AB+, O-ve, B positive)
-    blood_pattern = r"\b([A-Z]{1,2})\s*([\+\-]|positive|negative|ve)\b"
+    # Only match valid blood group letters: A, B, AB, O
+    blood_pattern = r"\b(AB|A|B|O)\s*([\+\-]|positive|negative|ve)\b"
     blood_match = re.search(blood_pattern, text, re.IGNORECASE)
     if blood_match:
         group = blood_match.group(1).upper()
@@ -72,7 +73,7 @@ def fallback_parse_request(text: str) -> dict:
             parsed["blood_group"] = f"{group}-"
     else:
         # Simple match for common written forms like O+, A-, B+ without spaces
-        simple_blood = re.search(r"\b(A|B|AB|O)[\+\-]\b", text, re.IGNORECASE)
+        simple_blood = re.search(r"\b(AB|A|B|O)[\+\-]\b", text, re.IGNORECASE)
         if simple_blood:
             parsed["blood_group"] = simple_blood.group(0).upper()
 
@@ -91,9 +92,14 @@ def fallback_parse_request(text: str) -> dict:
             break
             
     # 6. Extract Name (Look for "name is X" or "I am X" or "contact X")
-    name_match = re.search(r"(?:name is|i am|contact|requester is)\s+([A-Za-z\s]{3,20})", text, re.IGNORECASE)
+    # Use [A-Za-z]+ words joined by single spaces, stopping at prepositions like 'at', 'in', 'for'
+    name_match = re.search(r"(?:name is|i am|contact|requester is)\s+([A-Za-z]+(?:\s+[A-Za-z]+)?)", text, re.IGNORECASE)
     if name_match:
-        parsed["name"] = name_match.group(1).strip()
+        # Remove trailing prepositions/stopwords that might have been captured
+        raw_name = name_match.group(1).strip()
+        raw_name = re.sub(r"\s+(?:at|in|for|on|to|from|is|the|and)$", "", raw_name, flags=re.IGNORECASE)
+        if len(raw_name) >= 2:
+            parsed["name"] = raw_name
         
     return parsed
 

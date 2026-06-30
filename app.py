@@ -2,6 +2,7 @@ import streamlit as st
 import pandas as pd
 import json
 import os
+import html
 from datetime import datetime
 
 # Import agent modules
@@ -113,7 +114,16 @@ def load_requests():
 
 def add_request(req):
     requests = load_requests()
-    req["id"] = f"REQ-{len(requests) + 1:03d}"
+    # Use max existing ID number to avoid collisions after deletions
+    max_num = 0
+    for r in requests:
+        try:
+            num = int(r.get("id", "REQ-000").split("-")[1])
+            if num > max_num:
+                max_num = num
+        except (ValueError, IndexError):
+            pass
+    req["id"] = f"REQ-{max_num + 1:03d}"
     req["timestamp"] = datetime.now().isoformat()
     requests.append(req)
     try:
@@ -549,9 +559,11 @@ with tab3:
                 report_path = os.path.join(REPORTS_DIR, selected_report)
                 with open(report_path, "r", encoding="utf-8") as f:
                     content = f.read()
+                # Escape HTML to prevent XSS from report content
+                safe_content = html.escape(content)
                 st.markdown(f"""
-                <div style="background: rgba(30, 41, 59, 0.25); border: 1px solid rgba(255, 255, 255, 0.05); border-radius: 8px; padding: 20px; max-height: 400px; overflow-y: auto;">
-                {content}
+                <div style="background: rgba(30, 41, 59, 0.25); border: 1px solid rgba(255, 255, 255, 0.05); border-radius: 8px; padding: 20px; max-height: 400px; overflow-y: auto; white-space: pre-wrap;">
+                {safe_content}
                 </div>
                 """, unsafe_allow_html=True)
         else:
