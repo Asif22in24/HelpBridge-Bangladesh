@@ -1,0 +1,90 @@
+[
+  {
+    "id": "VOL-001",
+    "name": "Arif Rahman",
+    "phone": "+8801711223344",
+    "district": "Dhaka",
+    "area": "Dhanmondi",
+    "categories": ["Blood", "Medicine"],
+    "blood_group": "O+",
+    "availability": "Available",
+    "skills": "Experienced blood donor, has a personal motorcycle for urgent drug deliveries."
+  },
+  {
+    "id": "VOL-002",
+    "name": "Nusrat Jahan",
+    "phone": "+8801822334455",
+    "district": "Dhaka",
+    "area": "Mirpur",
+    "categories": ["Food", "Shelter"],
+    "blood_group": "A+",
+    "availability": "Available",
+    "skills": "Can coordinate food distribution for up to 50 people, has temporary shelter space."
+  },
+  {
+    "id": "VOL-003",
+    "name": "Tanvir Hasan",
+    "phone": "+8801933445566",
+    "district": "Chittagong",
+    "area": "Halishahar",
+    "categories": ["Volunteer", "Rescue"],
+    "blood_group": "B+",
+    "availability": "Available",
+    "skills": "Certified in first aid and disaster rescue support."
+  },
+  {
+    "id": "VOL-004",
+    "name": "Sadia Islam",
+    "phone": "+8801544556677",
+    "district": "Dhaka",
+    "area": "Gulshan",
+    "categories": ["Medicine", "Volunteer"],
+    "blood_group": "AB-",
+    "availability": "Available",
+    "skills": "Fifth-year medical student, can verify prescriptions and distribute medicine."
+  },
+  {
+    "id": "VOL-005",
+    "name": "Mahbub Alam",
+    "phone": "+8801655667788",
+    "district": "Sylhet",
+    "area": "Zindabazar",
+    "categories": ["Food", "Volunteer"],
+    "blood_group": "O-",
+    "availability": "Available",
+    "skills": "Local community leader, experience with flood relief distribution."
+  },
+  {
+    "id": "VOL-006",
+    "name": "Fahmida Chowdhury",
+    "phone": "+8801722334455",
+    "district": "Dhaka",
+    "area": "Uttara",
+    "categories": ["Blood"],
+    "blood_group": "O-",
+    "availability": "Available",
+    "skills": "Rare blood group donor, available for emergency calls."
+  },
+  {
+    "id": "VOL-007",
+    "name": "Imran Hossain",
+    "phone": "+8801833445566",
+    "district": "Rajshahi",
+    "area": "Motihar",
+    "categories": ["Shelter", "Volunteer"],
+    "blood_group": "A-",
+    "availability": "Available",
+    "skills": "University student, volunteer team lead for local housing assistance."
+  },
+  {
+    "id": "VOL-008",
+    "name": "Farhana Yasmin",
+    "phone": "+8801944556677",
+    "district": "Dhaka",
+    "area": "Dhanmondi",
+    "categories": ["Food"],
+    "blood_group": "B-",
+    "availability": "Busy",
+    "skills": "Owns a restaurant, can prepare emergency hot meals (currently busy on a relief drive)."
+  }
+]

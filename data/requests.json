@@ -1,0 +1,38 @@
+[
+  {
+    "id": "REQ-001",
+    "name": "Kamrul Islam",
+    "phone": "+8801711122233",
+    "district": "Dhaka",
+    "area": "Dhanmondi",
+    "category": "Blood",
+    "blood_group": "O+",
+    "details": "Need 1 bag of O+ blood for emergency heart surgery at Dhanmondi General Hospital tomorrow morning.",
+    "status": "Pending",
+    "timestamp": "2026-07-01T00:10:00+06:00"
+  },
+  {
+    "id": "REQ-002",
+    "name": "Rahima Begum",
+    "phone": "+8801822233344",
+    "district": "Dhaka",
+    "area": "Mirpur",
+    "category": "Food",
+    "blood_group": null,
+    "details": "Need emergency food assistance (rice, lentils, oil) for 5 families affected by a local fire in Mirpur Section 11.",
+    "status": "Pending",
+    "timestamp": "2026-07-01T00:15:00+06:00"
+  },
+  {
+    "id": "REQ-003",
+    "name": "Prof. Abdur Razzak",
+    "phone": "+8801933344455",
+    "district": "Dhaka",
+    "area": "Gulshan",
+    "category": "Medicine",
+    "blood_group": null,
+    "details": "Urgent need for specific insulin and heart medication that is currently out of stock locally for an elderly patient.",
+    "status": "Matched",
+    "timestamp": "2026-06-30T22:30:00+06:00"
+  }
+]
