@@ -157,7 +157,7 @@ with st.sidebar:
     if sdk_status["has_adk_installed"]:
         st.success("✅ Google ADK Library Installed")
     else:
-        st.warning("⚠️ Google ADK Not Found. Running in offline/simulation mode.")
+        st.warning(" Running in offline/simulation mode.")
         
     api_key_input = st.text_input(
         "Google API Key (Optional)",
