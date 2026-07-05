@@ -16,7 +16,7 @@ from agents.notification_agent import process_notifications, NOTIFICATION_AGENT_
 # Try importing ADK
 HAS_ADK = False
 try:
-    from google.adk import Agent, Runnerz
+    from google.adk import Agent, Runner
     HAS_ADK = True
 except ImportError:
     pass
